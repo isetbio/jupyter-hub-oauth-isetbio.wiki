@@ -31,7 +31,7 @@ tmux
 ```
 The first line starts a tmux session.
 
-The second line uses our `deploy-helper` script to handle fussy details, like remembering the command to mount Matlab from the host into the running Docker container.  This file also contains our secret credentials for using Google OAuth.
+The second line uses our `deploy-helper` script to handle fussy details, like remembering the command to mount Matlab from the host into the running Docker container.  We must edit this file with a few bits of config, such as our secret credentials for using Google OAuth.
 
 The last line is hot keys that let us exit the tmux session without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
 
@@ -58,4 +58,3 @@ Once a user logs in, they will be able to "Start My Server".  This will cause Ju
 We have configured our JupyterHub to do some setup just before this happens:
  - We clone or update our repository of Jupyter [notebooks](https://github.com/isetbio/notebooks) into the user's home folder at `~/toolboxes/notebooks`.
  - Before updating, we `git reset --hard`.  That way users will see the latest "official" versions of our shared notebooks.  This is somewhat like giving users read-only access to our shared notebooks.  But it leaves the option letting each user play in his or her own sandbox.  It also leaves us the option of making changes and pushing them back to the repo.
-
