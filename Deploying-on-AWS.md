@@ -36,19 +36,26 @@ The second line uses our `deploy-helper` script to handle fussy details, like re
 The last line is hot keys that let us exit the tmux session without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
 
 We can see the tmux session still running with `tmux ls`:
-``
+```
 >> tmux ls
 0: 1 windows (created Mon Jun 27 17:44:33 2016) [117x28]
-``
+```
 
 `0` is the name of our tmux session.  We can attach to this session later with `tmux attach-session -t 0'.  This would let us stop or restart the server.
 
-We can view the server log without worrying about tmux.  Just `tail -f jupyter.log`.
+We can view the server log without worrying about tmux.  Just do `tail -f jupyter.log`.
 
-# Log 
+# Logging In
+We can access the running server at the IP address or dns name of the Amazon instance.  We have to get this from the AWS console.
 
-# Launch Individual JupyterHub Servers 
+For now, we are using a self-signed SSH certificate for our server.  This means that our web browsers will complain when we first try to log in.  We will have to do some clicking and "proceed anyway".
 
-We have a separate [notebooks](https://github.com/isetbio/notebooks) repository which holds our Jupyter Notebook files.  These are the "official" or "front porch" notebooks that we want to share with others to demonstrate isetbio.
+Users will be asked to sign in with Google.  At first, nobody will be allowed to access the server.  An administrator (like benjamin.heasly@gmail.com) will have to add each user to the JupyterHub "whitelist" of authorized users.  Each user name will be the email address of the user's Google account.
 
-WIP...
+# Individual JupyterHub Servers and Notebooks 
+Once a user logs in, they will be able to "Start My Server".  This will cause JupyterHub to spawn a server environment for use by that user.
+
+We have configured our JupyterHub to do some setup just before this happens:
+ - We clone or update our repository of Jupyter [notebooks](https://github.com/isetbio/notebooks) into the user's home folder at `~/toolboxes/notebooks`.
+ - Before updating, we `git reset --hard`.  That way users will see the latest "official" versions of our shared notebooks.  This is somewhat like giving users read-only access to our shared notebooks.  But it leaves the option letting each user play in his or her own sandbox.  It also leaves us the option of making changes and pushing them back to the repo.
+
