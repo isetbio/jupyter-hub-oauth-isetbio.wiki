@@ -1,0 +1,3 @@
+This page is a note to self and anyone interested about setting up our JupyterHub server with Matlab and isetbio, on an AWS cloud instance.
+
+WIP...
