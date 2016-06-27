@@ -41,7 +41,7 @@ We can see the tmux session still running with `tmux ls`:
 0: 1 windows (created Mon Jun 27 17:44:33 2016) [117x28]
 ```
 
-`0` is the name of our tmux session.  We can attach to this session later with `tmux attach-session -t 0'.  This would let us stop or restart the server.
+`0` is the name of our tmux session.  We can attach to this session later with `tmux attach-session -t 0`.  This would let us stop or restart the server.
 
 We can view the server log without worrying about tmux.  Just do `tail -f jupyter.log`.
 
