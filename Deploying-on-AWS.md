@@ -1,4 +1,4 @@
-This page is a note to self and else anyone interested in setting up our JupyterHub server with Matlab and isetbio, on an AWS cloud instance.
+This page is a note to self or anyone interested in setting up our JupyterHub server with Matlab and isetbio, on an AWS cloud instance.
 
 # Repositories
 This GitHub repository ([isetbio/jupyter-hub-oauth-isetbio](https://github.com/isetbio/jupyter-hub-oauth-isetbio/)) contains the Dockerfile and related config files for our Dockerized version of JupyterHub.  Our Docker image contains:
