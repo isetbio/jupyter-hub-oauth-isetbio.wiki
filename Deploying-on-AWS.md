@@ -76,10 +76,10 @@ We can access the running server at the DNS name of the Amazon instance, for exa
 
 For now, we are using a self-signed SSH certificate for our server.  This means that our web browsers will complain when we first try to log in.  We will have to do some clicking around so that the browser will allow us to "proceed anyway".
 
-Users will be asked to sign in with Google.  At first, nobody will be allowed to access the server.  An administrator (me) will have to add each user to the JupyterHub "whitelist" of authorized users.  Each user name will be the email address of the user's Google account
+Users will be asked to sign in with Google.  At first, nobody will be allowed to access the server.  An administrator (me) will have to add each user to the JupyterHub "whitelist" of authorized users.  Each user name will be the email address of the user's Google account:
  - Admin
  - Add Users
- - Paste in user names (ie Google account emails)
+ - Paste in user names (Google account emails)
 
 # When Users Log In
 Once a user logs in, they will be able to "Start My Server".  This will cause JupyterHub to spawn a server environment for use by that single user.
