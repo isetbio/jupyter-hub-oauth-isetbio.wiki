@@ -1,4 +1,10 @@
-This page is a note to self or anyone interested in setting up our JupyterHub server with Matlab and isetbio, on an AWS cloud instance.
+This page is a note to self (benjamin.heasly@gmail.com) or anyone else interested in setting up our JupyterHub server with Matlab and isetbio, on an AWS cloud instance.
+
+My goal is to make it easy for us to set up and tear down server instances at will.  This will allow us to do cool and useful things.  For example, we could launch a big server with lots of CPU and RAM to support many concurrent users in a classroom setting, and then shut it down before it became very expensive. 
+
+Docker helps a lot with making the setup easy.  It also helps that we are keeping our Jupyter notebooks in a separate [notebooks](https://github.com/isetbio/notebooks) repository.
+
+But there will still be some steps to follow and instance-specific config to manage, like Google OAuth setup and creating user accounts.  This page outlines what we need to do each time.
 
 # Repositories
 This GitHub repository ([isetbio/jupyter-hub-oauth-isetbio](https://github.com/isetbio/jupyter-hub-oauth-isetbio/)) contains the Dockerfile and related config files for our Dockerized version of JupyterHub.  Our Docker image contains:
@@ -8,24 +14,25 @@ This GitHub repository ([isetbio/jupyter-hub-oauth-isetbio](https://github.com/i
 
 When we commit to master on this repository, we trigger an automated build of our Docker image at [DockerHub](https://hub.docker.com/r/ninjaben/jupyter-hub-oauth-isetbio/).  That's the image we use when we get to AWS.
 
+
 # AWS Deployment
 From AWS we can launch a machine instance and from there we can launch a Docker container based on our Docker image.
 
 ### Launch Instance
-I launch the instance through the AWS web console.  I have been using `m4.large` instance types because they are the cheapest type with 8GB of memory.  We might want to consider other options with more memory, which might be necessary for multiple concurrent Matlab users.  The higher cost might be tolerable if we run the instances for just a short time.
+I launch the instance through the AWS web console.  I have been using `m4.large` instance types because they are the cheapest type with 8GB of memory.  We could explore other instance types.
 
 The AMI for our instance must have:
- - Docker, which runs the container
+ - Docker, which runs our server container
  - Matlab, which runs our code
 
-We have been using a special AMI built in-house at UPenn for the Brainard lab.  This AMI has Matlab installed and configured to use a Matlab license server which we administer in-house at Penn.  The name of this AMI is "Matlab 2015b - ami-96f81ba5".
+We have been using a special AMI built in-house at UPenn for the Brainard lab.  This AMI has Matlab installed and configured to use a Matlab license server which we administer in-house at Penn.  The name of this AMI is "Matlab 2015b".
 
-In fact, we have another AMI built on top of this one which contains all of the config outlined here for launching our JupyterHub isetbio server.  This one is called "Matlab 2015b...coming soon".
+I created another AMI built on top of this one which contains additional config for launching our JupyterHub isetbio server.  This one is called "Jupyter Hub OAuth isetbio".  This is the best image to launch from.
+
+The instance needs to access our Matlab license server through our AWS VPN.  It also needs to allow admin ssh access and general web access.  For our Brainard lab AWS account, this means select two security groups: `default` and `web`.
 
 ### Launch Server Container
 Once the instance is launched from Amazon, I ssh to it and launch the sever from the command line.  An alternative would be to use Amazon ECS to launch the container automatically.  For simple deployments like this, my opinion is that ECS is too complicated and not worth the hassle of remembering how to use is.
-
-I clone this repository in order to obtain our launcher script, called `deploy-helper`.  We must edit this file with a few bits of config, such as our secret credentials for using Google OAuth.
 
 I use [tmux](https://tmux.github.io/) so that I can close my ssh session without bringing down the server.  I direct all output from the server to a log file, `jupyter.log`.  From the ssh console:
 ```
@@ -35,9 +42,13 @@ tmux
 ```
 The first line starts a tmux session.
 
-The second line uses our `deploy-helper` script to handle fussy details, like remembering the command to mount Matlab from the host into the running Docker container.
+The second line uses our `deploy-helper` script to handle fussy details, including:
+ - remembering the command to mount Matlab from the host into the running Docker container
+ - specifying our Google OAuth client credentials
+ - creating and setting up our self-sighed SSL certificate
+ - specifying who is the default admin user (me)
 
-The last line is hot keys that let us exit the tmux session without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
+The last line says to press the key combo `ctrl-b, d` that exits the tmux session, without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
 
 We can see the tmux session still running with `tmux ls`:
 ```
@@ -45,16 +56,26 @@ We can see the tmux session still running with `tmux ls`:
 0: 1 windows (created Mon Jun 27 17:44:33 2016) [117x28]
 ```
 
-`0` is the name of our tmux session.  We can attach to this session later with `tmux attach-session -t 0`.  This would let us stop or restart the server.
+`0` is the name of our tmux session.  We can attach to this session later with `tmux attach-session -t 0`.  This would let us do things like stop or restart the server.
 
-We can view the server log without worrying about tmux.  Just do `tail -f jupyter.log`.
+We can view the server log without tmux: `tail -f jupyter.log`.
+
+# Allow Google OAuth
+We need to tell Google that the new instance is an allowed OAuth client.
+ - Go to Google Developer Console (my account)
+ - Credentials
+ - Choose the AWS client id
+ - Add an Authorized JavaScript origin like `https://ec2-52-38-19-56.us-west-2.compute.amazonaws.com`
+ - Add an Authorized Redirect URI like `https://ec2-52-38-19-56.us-west-2.compute.amazonaws.com/hub/oauth_callback`
+ - Save
 
 # Logging In
-We can access the running server at the IP address or dns name of the Amazon instance.  We have to get this from the AWS console.
+We can access the running server at the IP address or dns name of the Amazon instance.  We get this value from the AWS console.
 
-For now, we are using a self-signed SSH certificate for our server.  This means that our web browsers will complain when we first try to log in.  We will have to do some clicking and "proceed anyway".
+For now, we are using a self-signed SSH certificate for our server.  This means that our web browsers will complain when we first try to log in.  We will have to do some clicking around so that he browser will allow us to "proceed anyway".
 
-Users will be asked to sign in with Google.  At first, nobody will be allowed to access the server.  An administrator (like benjamin.heasly@gmail.com) will have to add each user to the JupyterHub "whitelist" of authorized users.  Each user name will be the email address of the user's Google account.
+Users will be asked to sign in with Google.  At first, nobody will be allowed to access the server.  An administrator (me) will have to add each user to the JupyterHub "whitelist" of authorized users.  Each user name will be the email address of the user's Google account.
+ - 
 
 # Individual JupyterHub Servers and Notebooks 
 Once a user logs in, they will be able to "Start My Server".  This will cause JupyterHub to spawn a server environment for use by that user.
