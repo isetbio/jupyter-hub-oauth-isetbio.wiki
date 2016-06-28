@@ -77,9 +77,14 @@ For now, we are using a self-signed SSH certificate for our server.  This means 
 Users will be asked to sign in with Google.  At first, nobody will be allowed to access the server.  An administrator (me) will have to add each user to the JupyterHub "whitelist" of authorized users.  Each user name will be the email address of the user's Google account.
  - 
 
-# Individual JupyterHub Servers and Notebooks 
-Once a user logs in, they will be able to "Start My Server".  This will cause JupyterHub to spawn a server environment for use by that user.
+# When Users Log In
+Once a user logs in, they will be able to "Start My Server".  This will cause JupyterHub to spawn a server environment for use by that single user.
 
 We have configured our JupyterHub to do some setup just before this happens:
  - We clone or update our repository of Jupyter [notebooks](https://github.com/isetbio/notebooks) into the user's home folder at `~/toolboxes/notebooks`.
- - Before updating, we `git reset --hard`.  That way users will see the latest "official" versions of our shared notebooks.  This is somewhat like giving users read-only access to our shared notebooks.  But it leaves the option letting each user play in his or her own sandbox.  It also leaves us the option of making changes and pushing them back to the repo.
+ - Before updating, we `git reset --hard`.
+
+That way users will see the latest "official" versions of our shared notebooks.  This is somewhat like giving users read-only access to our shared notebooks.  But it leaves the option letting each user play in his or her own sandbox.  It also leaves us the option of making changes and pushing them back to the repo.
+
+# Updating Toolboxes
+WIP...
