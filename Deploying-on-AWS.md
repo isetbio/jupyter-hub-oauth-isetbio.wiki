@@ -20,6 +20,8 @@ The AMI for our instance must have:
 
 We have been using a special AMI built in-house at UPenn for the Brainard lab.  This AMI has Matlab installed and configured to use a Matlab license server which we administer in-house at Penn.  The name of this AMI is "Matlab 2015b - ami-96f81ba5".
 
+In fact, we have another AMI built on top of this one which contains all of the config outlined here for launching our JupyterHub isetbio server.  This one is called "Matlab 2015b...coming soon".
+
 ### Launch Server Container
 Once the instance is launched from Amazon, I ssh to it and launch the sever from the command line.  An alternative would be to use Amazon ECS to launch the container automatically.  For simple deployments like this, my opinion is that ECS is too complicated and not worth the hassle of remembering how to use is.
 
