@@ -94,3 +94,14 @@ The extra step will add a few seconds to the "Start My Server" time.  It might e
 
 # Updating Toolboxes
 WIP...
+
+# Notebook Folders
+It is awkward but possible to arrange notebooks in folders using the Jupyter Hub web interface:
+ - on the right, choose New -> Folder
+ - make a folder with a name like `subfolder`
+ - select a single notebook with a check box
+ - choose Rename
+ - type in a name that includes the folder name like `subfolder/my-notebook`
+ - save
+ - (optional) delete the original notebook
+
