@@ -72,7 +72,7 @@ We need to tell Google that the new instance is allowed to use OAuth.  This amou
  - Save
 
 # Logging In
-We can access the running server at the IP address or dns name of the Amazon instance.  We get this value from the AWS console.
+We can access the running server at the DNS name of the Amazon instance, for example `https://ec2-52-38-19-56.us-west-2.compute.amazonaws.com`.  We get this value from the AWS console.
 
 For now, we are using a self-signed SSH certificate for our server.  This means that our web browsers will complain when we first try to log in.  We will have to do some clicking around so that he browser will allow us to "proceed anyway".
 
