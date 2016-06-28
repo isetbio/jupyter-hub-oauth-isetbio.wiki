@@ -25,14 +25,14 @@ The AMI for our instance must have:
  - Docker, which runs our server container
  - Matlab, which runs our code
 
-We have been using a special AMI built in-house at UPenn for the Brainard lab.  This AMI has Matlab installed and configured to use a Matlab license server which we administer in-house at Penn.  The name of this AMI is "Matlab 2015b".
+We have been using a special AMI built in-house at UPenn for the Brainard lab.  This AMI has Matlab installed and configured to use a Matlab license server which we administer in-house at Penn.  The name of this AMI is **Matlab 2015b**.
 
-I created another AMI built on top of this one which contains additional config for launching our JupyterHub isetbio server.  This one is called "Jupyter Hub OAuth isetbio".  This is the best image to launch from.
+I created another AMI built on top of this one which contains additional config for launching our JupyterHub isetbio server.  This one is called **Jupyter Hub OAuth isetbio**.  This is the best image to launch from.
 
-The instance needs to access our Matlab license server through our AWS VPN.  It also needs to allow admin ssh access and general web access.  For our Brainard lab AWS account, this means select two security groups: `default` and `web`.
+The instance needs to access our Matlab license server through our AWS VPN.  It also needs to allow admin ssh access and general web access.  For our Brainard lab AWS account, this means we should select two security groups: `default` and `web`.
 
 ### Launch Server Container
-Once the instance is launched from Amazon, I ssh to it and launch the sever from the command line.  An alternative would be to use Amazon ECS to launch the container automatically.  For simple deployments like this, my opinion is that ECS is too complicated and not worth the hassle of remembering how to use is.
+Once the instance is launched from Amazon, I ssh to it and launch the sever from the command line.  An alternative would be to use Amazon ECS to launch the container automatically.  For simple deployments like this, I think ECS is too complicated and not worth the hassle of remembering how to use it.
 
 I use [tmux](https://tmux.github.io/) so that I can close my ssh session without bringing down the server.  I direct all output from the server to a log file, `jupyter.log`.  From the ssh console:
 ```
