@@ -37,7 +37,7 @@ Once the instance is launched from Amazon, I ssh to it and launch the sever from
 I use [tmux](https://tmux.github.io/) so that I can close my ssh session without bringing down the server.  I direct all output from the server to a log file, `jupyter.log`.  From the ssh console:
 ```
 tmux
-./deploy-helper > jupyter.log 2>&1
+./deploy-jupyter > jupyter.log 2>&1
 # ctrl-o, d
 ```
 The first line starts a tmux session.
