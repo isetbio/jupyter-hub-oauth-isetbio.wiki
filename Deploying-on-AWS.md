@@ -1,6 +1,6 @@
 This page is a note to self (benjamin.heasly@gmail.com) or anyone else interested in setting up our JupyterHub server with Matlab and isetbio, on an AWS cloud instance.
 
-My goal is to make it easy for us to set up and tear down server instances at will.  This will allow us to do cool and useful things.  For example, we could launch a big server with lots of CPU and RAM to support many concurrent users in a classroom setting, and then shut it down before it became very expensive. 
+My goal is to make it easy for us to set up and tear down server instances at will.  This will allow us to do cool and useful things.  For example, we could launch a big server with lots of CPU and RAM to support many concurrent users in a classroom setting, then shut it down before it becomes expensive. 
 
 Docker helps a lot with making the setup easy.  It also helps that we are keeping our Jupyter notebooks in a separate [notebooks](https://github.com/isetbio/notebooks) repository.
 
