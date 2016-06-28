@@ -23,6 +23,8 @@ We have been using a special AMI built in-house at UPenn for the Brainard lab.  
 ### Launch Server Container
 Once the instance is launched from Amazon, I ssh to it and launch the sever from the command line.  An alternative would be to use Amazon ECS to launch the container automatically.  For simple deployments like this, my opinion is that ECS is too complicated and not worth the hassle of remembering how to use is.
 
+I clone this repository in order to obtain our launcher script, called `deploy-helper`.  We must edit this file with a few bits of config, such as our secret credentials for using Google OAuth.
+
 I use [tmux](https://tmux.github.io/) so that I can close my ssh session without bringing down the server.  I direct all output from the server to a log file, `jupyter.log`.  From the ssh console:
 ```
 tmux
@@ -31,7 +33,7 @@ tmux
 ```
 The first line starts a tmux session.
 
-The second line uses our `deploy-helper` script to handle fussy details, like remembering the command to mount Matlab from the host into the running Docker container.  We must edit this file with a few bits of config, such as our secret credentials for using Google OAuth.
+The second line uses our `deploy-helper` script to handle fussy details, like remembering the command to mount Matlab from the host into the running Docker container.
 
 The last line is hot keys that let us exit the tmux session without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
 
