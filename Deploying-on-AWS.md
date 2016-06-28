@@ -63,7 +63,7 @@ We can see the tmux session still running with `tmux ls`:
 We can view the server log without tmux: `tail -f jupyter.log`.
 
 # Allow Google OAuth
-We need to tell Google that the new instance is an allowed OAuth client.
+We need to tell Google that the new instance is allowed to use OAuth.  This amounts to registering the DNS name of the new instance with our Google OAuth application:
  - Go to Google Developer Console (my account)
  - Credentials
  - Choose the AWS client id
