@@ -38,7 +38,7 @@ I use [tmux](https://tmux.github.io/) so that I can close my ssh session without
 ```
 tmux
 ./deploy-helper > jupyter.log 2>&1
-# ctrl-b, d
+# ctrl-o, d
 ```
 The first line starts a tmux session.
 
@@ -48,7 +48,9 @@ The second line uses our `deploy-helper` script to handle fussy details, includi
  - creating and setting up our self-sighed SSL certificate
  - specifying who is the default admin user (me)
 
-The last line says to press the key combo `ctrl-b, d` that exits the tmux session, without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
+The last line says to press the key combo `ctrl-o, d` that exits the tmux session, without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
+
+Note: usually tmux uses `ctrl-b` for key combos.  But for some reason on AWS it came bound as `ctrl-o`.
 
 We can see the tmux session still running with `tmux ls`:
 ```
