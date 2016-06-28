@@ -48,7 +48,7 @@ The second line uses our `deploy-helper` script to handle fussy details, includi
  - creating and setting up our self-sighed SSL certificate
  - specifying who is the default admin user (me)
 
-The last line says to press the key combo `ctrl-o, d` that exits the tmux session, without stopping the server.  Now we can close the ssh session and the server will continue running and appending to `jupyter.log`.
+The last line says to press the key combo `ctrl-o, d` which detaches from the tmux session and leaves it running.  So when we close the ssh session and go away, the server will continue running and appending to `jupyter.log`.
 
 Note: usually tmux uses `ctrl-b` for key combos.  But for some reason on AWS it came bound as `ctrl-o`.
 
