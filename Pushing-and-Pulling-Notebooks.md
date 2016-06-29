@@ -1,6 +1,10 @@
-On our Front Porch Jupyter Hub server, each user gets a private clone of our [notebooks](https://github.com/isetbio/notebooks) repository.  This lets us save and sync notebooks.  It also protects our notebooks from server errors and Jupyter user errors.
+The ISETBIO Jupyter Hub server (ISETBIO-HUB) is a Cloud service where users can see and run example ISETBIO code. This Wiki describes the organization of the ISETBIO-HUB so you can make effective use of it.
 
-Here's a little primer for getting started with pulling/pushing notebook changes from/to GitHub.
+When you login, you are provided with your own copy of our [ISETBIO notebooks](https://github.com/isetbio/notebooks). We use git to manage the ISETBIO notebooks.  This lets us update and sync the ISETBIO notebooks to the server. It also protects our notebooks from server errors and Jupyter user errors.
+
+Normally, the ISETBIO-HUB notebooks are automatically sync'd when you start up on the site (by running a Matlab kernel). So, most users won't do anything special. 
+
+A few users may want more control of the git repository. Here's a little primer for getting started with pulling/pushing notebook changes from/to GitHub.
 
 # Pull
 You can pull changes from GitHub into your Jupyter account home folder.  This is located at
