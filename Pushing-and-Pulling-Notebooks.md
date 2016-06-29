@@ -67,3 +67,13 @@ git push
 
 Git will ask you to enter your GitHub username and password.  Only people with permission may push to our notebooks folder.
 
+Sometimes when you push, Git will complain and ask you to pull first.  This happens when someone else has recently pushed changes that you haven't seen yet.  Go ahead and pull then push and Git should handle the details.
+```
+git pull
+git push
+```
+
+## Seeing Changes 
+After you so a successful push, you should see your changes in the "My Server" page of the Jupter web interface.  
+
+Everyone else should see your changes, too, the next time they "Start My Server" or `git pull`.
