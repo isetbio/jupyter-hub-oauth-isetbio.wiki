@@ -21,9 +21,9 @@ cd ~/toolboxes/notebooks
 git pull
 ```
 
-This will fetch changes from our GitHub repository and apply them to your working copy.  If you have modified shared notebooks, it's possible this will produce a conflict.
+This will fetch changes from our GitHub repository and apply them to your working copy.  If you have modified shared notebooks, this may produce a conflict and cause Git to complain.
 
-To avoid a conflict, one option is to klobber your local changes and accept whatever is on GitHub.  This would be similar to what the server does for you when you log in:
+To avoid a conflict, one option is to klobber your local changes and accept whatever is on GitHub.  This would be similar to what the server does for you automatically:
 ```
 cd ~/toolboxes/notebooks
 git reset --hard
