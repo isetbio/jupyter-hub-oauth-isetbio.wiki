@@ -49,8 +49,8 @@ git config --global push.default simple
 ### Add and Commit Files
 Now you can add and commit files that you worked on.  If you added or deleted files, you must tell Git about them:
 ```
-git rm theFileDeleted
-git add theFileAdded
+git rm the-file-i-deleted
+git add the-file-i-added
 git commit -m "I deleted a file and added a new file."
 ```
 
