@@ -74,6 +74,6 @@ git push
 ```
 
 ## Seeing Changes 
-After you so a successful push, you should see your changes in the "My Server" page of the Jupter web interface.  
+After you so a successful push, you should see your changes in the "My Server" page of the Jupyter web interface.  
 
 Everyone else should see your changes, too, the next time they "Start My Server" or `git pull`.
