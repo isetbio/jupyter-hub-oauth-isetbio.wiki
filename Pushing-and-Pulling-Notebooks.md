@@ -9,7 +9,7 @@ You can pull changes from GitHub into your Jupyter account home folder.  This is
 ```
 
 ## Automatic
-When you log in and "Start My Server", the server will automatically do pull in notebook changes for you.  In order to avoid update conflicts, it will also klobber any changes you have made to our shared notebooks.  The klobber only applies to shared notebooks.  If you have created new notebooks or folders, these will be untouched.
+When you log in and "Start My Server", the server will automatically pull in notebook changes for you.  In order to avoid update conflicts, it will also klobber any changes you have made to our shared notebooks.  The klobber only applies to shared notebooks.  If you have created new notebooks or folders, these will be untouched.
 
 ## Terminal
 You can also work with Git from the terminal.  From the "My Server" page, on the right hand side, you can choose
