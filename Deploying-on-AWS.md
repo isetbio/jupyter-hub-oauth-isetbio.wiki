@@ -34,7 +34,7 @@ The instance needs to access our Matlab license server through our AWS VPN.  It 
 ### Launch Server Container
 Once the instance is launched from Amazon, I ssh to it and launch the sever from the command line.  An alternative would be to use Amazon ECS to launch the container automatically.  For simple deployments like this, I think ECS is too complicated and not worth the hassle of remembering how to use it.
 
-I is good to update the Docker image first.
+It is good to update the Docker image first.
 ```
 sudo docker pull ninjaben/jupyter-hub-oauth-isetbio
 ```
