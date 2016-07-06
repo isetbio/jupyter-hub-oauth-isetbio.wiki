@@ -96,17 +96,3 @@ We have configured our JupyterHub to do some setup just before this happens:
 That way users will see the latest "official" versions of our shared notebooks.  This is somewhat like giving users read-only access to our shared notebooks.  But it leaves the option letting each user play in his or her own sandbox.  It also leaves us the option of making changes and pushing them back to the repo.
 
 The extra step will add a few seconds to the "Start My Server" time.  It might even time out and give an error page (argh).  Refreshing after a few seconds should fix it.  The user should see some notebooks and/or folders that they can browse.  These should correspond to the root of our notebooks repository. 
-
-# Updating Toolboxes
-WIP...
-
-# Notebook Folders
-It is awkward but possible to arrange notebooks in folders using the Jupyter Hub web interface:
- - on the right, choose New -> Folder
- - make a folder with a name like `subfolder`
- - select a single notebook with a check box
- - choose Rename
- - type in a name that includes the folder name like `subfolder/my-notebook`
- - save
- - (optional) delete the original notebook
-
