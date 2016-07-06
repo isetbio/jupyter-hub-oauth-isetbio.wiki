@@ -47,7 +47,7 @@ tmux
 ```
 The first line starts a tmux session.
 
-The second line uses our `deploy-helper` script to handle fussy details, including:
+The second line uses our `deploy-jupyter` script to handle fussy details, including:
  - remembering the command to mount Matlab from the host into the running Docker container
  - specifying our Google OAuth client credentials
  - creating and setting up our self-sighed SSL certificate
